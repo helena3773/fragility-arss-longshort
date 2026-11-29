@@ -1,0 +1,17 @@
+# Raw market data (FnGuide DataGuide) is not redistributed
+*.csv
+!**/output/portfolio.csv
+!**/output/factors_monthly.csv
+!3_Performance_evaluation/input/*.csv
+!4_Robustness_test/input/factors_monthly.csv
+
+# Presentation materials (kept private)
+*.pptx
+*.pdf
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
+Thumbs.db
