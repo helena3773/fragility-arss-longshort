@@ -51,19 +51,27 @@
 
 **거래 집중도 A** — 그날 거래대금이 그 종목의 지난 250영업일 가운데 몇 번째 백분위인가
 
-$$A_{i,s} = \frac{1}{N}\,\#\{\,u \in [s-249,\,s] : TV_{i,u} \le TV_{i,s}\,\}$$
+```math
+A_{i,s} = \frac{1}{N}\,\#\{\,u \in [s-249,\,s] : TV_{i,u} \le TV_{i,s}\,\}
+```
 
 **① Fragility** — A로 가중한 평균 하락폭 (1차 하방부분적률, LPM1)
 
-$$Fragility_{i,t} = \frac{\sum_{s} A_{i,s}\,\max(-r_{i,s},\,0)}{\sum_{s} A_{i,s}}$$
+```math
+Fragility_{i,t} = \frac{\sum_{s} A_{i,s}\,\max(-r_{i,s},\,0)}{\sum_{s} A_{i,s}}
+```
 
 **② A-RSS** — A로 가중한 상승·하락 실현 준분산의 비대칭도 (Bollerslev, Li & Zhao 2020의 RSJ에 가중 적용)
 
-$$\text{A-RSS}_{i,t} = \frac{RS^{+}_{i,t} - RS^{-}_{i,t}}{RS^{+}_{i,t} + RS^{-}_{i,t}}, \qquad RS^{\pm}_{i,t} = \sum_{s} A_{i,s}\, r_{i,s}^{2}\,\mathbb{1}[\pm r_{i,s} > 0]$$
+```math
+\text{A-RSS}_{i,t} = \frac{RS^{+}_{i,t} - RS^{-}_{i,t}}{RS^{+}_{i,t} + RS^{-}_{i,t}}, \qquad RS^{\pm}_{i,t} = \sum_{s} A_{i,s}\, r_{i,s}^{2}\,\mathbb{1}[\pm r_{i,s} > 0]
+```
 
 **③ 점수** (월말 유니버스 내 순위, 높을수록 Short)
 
-$$Score_{i,t} = \text{rank}(Fragility_{i,t}) + 0.33 \times \text{rank}(\text{A-RSS}_{i,t})$$
+```math
+Score_{i,t} = \text{rank}(Fragility_{i,t}) + 0.33 \times \text{rank}(\text{A-RSS}_{i,t})
+```
 
 ## 포트폴리오 구성
 
